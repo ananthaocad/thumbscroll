@@ -1,0 +1,24 @@
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/captures/
+
+# iOS / Swift
+ios/.build/
+ios/.swiftpm/
+ios/*.xcodeproj
+ios/DerivedData/
+ios/xcuserdata/
+
+# Windows / .NET
+windows/**/bin/
+windows/**/obj/
+windows/.vs/
+
+# OS
+.DS_Store
+Thumbs.db

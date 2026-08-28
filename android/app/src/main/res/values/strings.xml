@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ThumbScroll</string>
+    <string name="gesture_description">Trace a small circle with your thumb: clockwise scrolls up, counter-clockwise scrolls down. Enable ThumbScroll below to turn it on, the same way you\'d enable a new keyboard.</string>
+    <string name="enable_button">Enable ThumbScroll</string>
+    <string name="accessibility_service_description">Lets ThumbScroll translate circular thumb gestures into scroll actions in the focused app.</string>
+</resources>
