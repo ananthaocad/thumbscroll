@@ -109,9 +109,14 @@ touchpad size and thumb reach vary a lot across devices.
 
 - Android (Kotlin): [`android/app/src/main/java/dev/thumbscroll/gesture/CircularGestureDetector.kt`](../android/app/src/main/java/dev/thumbscroll/gesture/CircularGestureDetector.kt),
   with unit tests at [`android/app/src/test/java/dev/thumbscroll/gesture/CircularGestureDetectorTest.kt`](../android/app/src/test/java/dev/thumbscroll/gesture/CircularGestureDetectorTest.kt).
-- iOS (Swift): [`ios/Sources/ThumbScrollCore/CircularGestureDetector.swift`](../ios/Sources/ThumbScrollCore/CircularGestureDetector.swift)
-- Windows (C#): [`windows/ThumbScroll.Core/CircularGestureDetector.cs`](../windows/ThumbScroll.Core/CircularGestureDetector.cs)
+- macOS (Swift): [`macos/Sources/ThumbScrollCore/CircularGestureDetector.swift`](../macos/Sources/ThumbScrollCore/CircularGestureDetector.swift),
+  tests at [`macos/Tests/ThumbScrollCoreTests/CircularGestureDetectorTests.swift`](../macos/Tests/ThumbScrollCoreTests/CircularGestureDetectorTests.swift).
+- Windows (C#): [`windows/ThumbScroll.Core/CircularGestureDetector.cs`](../windows/ThumbScroll.Core/CircularGestureDetector.cs),
+  tests at [`windows/ThumbScroll.Core.Tests/CircularGestureDetectorTests.cs`](../windows/ThumbScroll.Core.Tests/CircularGestureDetectorTests.cs).
+- Safari Web Extension (JS): [`safari-extension/content.js`](../safari-extension/content.js),
+  tests at [`safari-extension/test/gestureDetector.test.js`](../safari-extension/test/gestureDetector.test.js).
 
-All three follow the pseudocode above so behavior stays consistent
-across platforms; only the input source and the scroll-dispatch side
-differ.
+All four follow the pseudocode above so behavior stays consistent across
+platforms; only the input source and the scroll-dispatch side differ.
+All four have been cross-checked against the same clockwise/
+counter-clockwise/idle-reset scenarios and agree.

@@ -4,9 +4,16 @@
 
 A single gesture — trace a small circle, clockwise to scroll up,
 counter-clockwise to scroll down — available system-wide (or as close to
-system-wide as each OS allows), installed the way a user installs a new
-keyboard: an opt-in add-on that runs alongside the platform's existing
-input methods, not a replacement for them.
+system-wide as each OS allows), installed with the same low friction as
+enabling a new keyboard: a one-time opt-in through the OS's own settings,
+running alongside existing input methods rather than replacing them.
+
+That "like a keyboard" framing is about install *friction*, not the
+literal mechanism — a real keyboard extension only sees touches on its
+own keyboard view, which turns out to be unusable for scrolling a feed
+(see the iOS section below for where that assumption broke). Each
+platform below uses whatever its OS actually offers for system-wide (or
+as close to it as possible) input capture and scroll dispatch.
 
 ## Shared core, platform-specific shell
 
@@ -64,26 +71,48 @@ everywhere. What differs per platform is:
   a scheduled task), enabled/disabled from the tray icon — the desktop
   analogue of enabling a keyboard layout.
 
+### macOS
+
+- **Input source**: there is no public API for raw multitouch trackpad
+  contact data delivered system-wide (independent of which app is
+  frontmost) — `NSEvent`'s touch APIs only fire for your own app's
+  focused window. Getting raw per-finger position system-wide requires
+  Apple's private, undocumented `MultitouchSupport.framework`, the same
+  one BetterTouchTool/Karabiner-Elements rely on. This is a real cost:
+  not Mac App Store distributable, needs a second "Input Monitoring"
+  permission prompt, and can break across macOS versions since the
+  framework is unsupported.
+- **Dispatch**: `CGEvent`'s public, documented scroll-wheel-event API
+  (`CGEvent(scrollWheelEvent2Source:...)` + `.post(tap: .cghidEventTap)`)
+  — this half is fully implemented, unlike the input side.
+- **Install flow**: a menu-bar-only app (`LSUIElement`), direct download
+  since it can't ship on the App Store; grant Accessibility (for
+  dispatch) and Input Monitoring (for input) once on first launch.
+
 ### iOS
 
-iOS is the hard case — see [`ios/README.md`](../ios/README.md) for the
-full constraint writeup. Short version: a Custom Keyboard Extension
-cannot see touches outside its own keyboard view, so it cannot be a
-system-wide gesture layer the way Android's AccessibilityService or a
-Windows tray app can. What's achievable within Apple's sandbox:
-  - A **Custom Keyboard Extension** that offers circular-gesture
-    scrolling for the text view it's attached to (e.g. scrolling long
-    text fields, chat history above the keyboard in apps that support
-    it) — genuinely "installed like a keyboard," but scoped to wherever
-    a keyboard is active.
+iOS is the hard case — see [`safari-extension/README.md`](../safari-extension/README.md)
+for the full constraint writeup. Short version: nothing short of a
+jailbreak gives a distributable app touch visibility outside its own
+view, so there's no way to build a system-wide gesture layer here the
+way Android's AccessibilityService or the macOS/Windows apps do. What's
+achievable within Apple's sandbox:
+  - A **Safari Web Extension** (`safari-extension/`) whose content
+    script sees real `touchmove` events on web pages open in Safari —
+    genuinely working, but only for Safari web content. It does **not**
+    reach the native Facebook app, or any other native app.
+  - A Custom Keyboard Extension was considered and dropped: it only
+    receives touches inside its own keyboard view, so it can't see a
+    scroll gesture happening anywhere else on screen — it was never
+    actually capable of the "scroll whatever I'm looking at" goal.
   - **AssistiveTouch** is a possible integration point (custom gestures
     trigger accessibility actions) but is a system feature we can only
     configure, not extend with our own detection logic.
-  - A true system-wide equivalent to Android's approach isn't possible
-    without a jailbreak, which is out of scope for a distributable app.
 
 ## Distribution
 
 Not yet packaged. Target: Android via APK/Play Store listing, Windows
-via a signed installer or winget, iOS via TestFlight/App Store scoped to
-the keyboard-extension use case described above.
+via a signed installer or winget, macOS via a signed/notarized direct
+download or Homebrew cask (not the App Store — see the macOS section
+above), iOS via the Safari Extensions install flow scoped to web content
+as described above.

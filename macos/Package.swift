@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ThumbScrollCore",
-    platforms: [.iOS(.v15)],
+    platforms: [.macOS(.v12)],
     products: [
         .library(name: "ThumbScrollCore", targets: ["ThumbScrollCore"])
     ],

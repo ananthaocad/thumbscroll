@@ -8,9 +8,13 @@ replaces the flick-and-reset cycle of normal scrolling.
 - **Mobile**: tracks your thumb on the touchscreen.
 - **PC**: tracks your index finger on the touchpad.
 
-The goal is to install it the way you'd install a new keyboard — a
-lightweight input add-on that sits alongside the system's normal input
-methods, not a replacement for them.
+Each platform is installed with the same low friction as enabling a new
+keyboard — a one-time toggle or permission grant in the OS's own
+settings — but the underlying mechanism differs per OS, because a
+literal keyboard extension turns out to be unusable for scrolling a feed
+(it can't see touches outside its own keyboard view). See
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for what each platform
+actually uses.
 
 ## How the gesture works
 
@@ -26,29 +30,35 @@ for the full writeup and pseudocode.
 | Path | What it is |
 |---|---|
 | [`docs/`](docs) | Architecture, gesture algorithm, and per-platform install model |
-| [`android/`](android) | Android AccessibilityService implementation |
-| [`ios/`](ios) | iOS implementation + the sandbox constraints that shape it |
+| [`android/`](android) | Android AccessibilityService implementation — genuinely system-wide, including inside other apps |
+| [`macos/`](macos) | macOS menu-bar app: index-finger trackpad tracking + scroll injection |
 | [`windows/`](windows) | Windows precision-touchpad tray app |
+| [`safari-extension/`](safari-extension) | Safari Web Extension — thumb gesture on web pages in Safari only |
 
 Each platform implements the same core detector (`CircularGestureDetector`)
-in its native language, so the gesture behaves identically everywhere.
+in its native language, so the gesture behaves identically everywhere —
+verified by running the same clockwise / counter-clockwise / idle-reset
+test scenarios against all four ports.
 
 ## Status
 
-Early scaffold. The gesture-detection core is implemented and unit-tested
-on Android; iOS and Windows have the same algorithm ported plus the
-platform wiring stubbed out (see each folder's README for what's real vs.
-TODO). Not yet packaged for distribution.
+Early scaffold. The gesture-detection core is implemented and tested
+(and cross-checked for agreement) across all four platforms. Platform
+wiring varies by how much each OS actually allows — see each folder's
+README for what's real vs. TODO. Not yet packaged for distribution.
 
-## Install model
+## Install model — and what each platform can actually reach
 
-- **Android**: enable ThumbScroll as an Accessibility Service, the same
-  flow as enabling a third-party keyboard.
-- **Windows**: runs as a tray app that starts at login, listening to
-  precision-touchpad input alongside your normal touchpad driver.
-- **iOS**: constrained by the OS sandbox — see
-  [`ios/README.md`](ios/README.md) for what's actually achievable versus
-  a system-wide gesture layer.
+| Platform | Reaches | Doesn't reach |
+|---|---|---|
+| Android | Any app, including e.g. the Facebook app, via an enabled Accessibility Service | — |
+| macOS | Any app, via a menu-bar app with Accessibility + Input Monitoring permission | Mac App Store distribution (needs a private framework for trackpad input) |
+| Windows | Any app, via a tray app reading Precision Touchpad input | Non-PTP touchpads |
+| iOS | Web pages open in Safari, via a Safari Web Extension | Native apps (e.g. the Facebook app) — not possible without a jailbreak |
+
+The iOS gap is a real, hard OS limitation, not a TODO: nothing short of
+a jailbreak lets an App Store–distributable app see or inject gestures
+inside another app's native UI on iOS.
 
 ## License
 
