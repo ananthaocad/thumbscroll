@@ -1,6 +1,6 @@
 const assert = require("node:assert");
 const test = require("node:test");
-const { CircularGestureDetector, CONFIG } = require("../content.js");
+const { CircularGestureDetector, CONFIG } = require("../shared/content.js");
 
 function feedCircle(detector, steps, clockwise, opts = {}) {
   const { radius = 50, cx = 100, cy = 100, stepDeg = 10, startT = 0 } = opts;

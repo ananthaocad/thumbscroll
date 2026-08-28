@@ -91,16 +91,25 @@ everywhere. What differs per platform is:
 
 ### iOS
 
-iOS is the hard case — see [`safari-extension/README.md`](../safari-extension/README.md)
-for the full constraint writeup. Short version: nothing short of a
-jailbreak gives a distributable app touch visibility outside its own
-view, so there's no way to build a system-wide gesture layer here the
-way Android's AccessibilityService or the macOS/Windows apps do. What's
-achievable within Apple's sandbox:
-  - A **Safari Web Extension** (`safari-extension/`) whose content
+iOS is the hard case — see [`extensions/README.md`](../extensions/README.md)
+for the full constraint writeup, including a verified compatibility
+matrix across browsers. Short version: nothing short of a jailbreak
+gives a distributable app touch visibility outside its own view, so
+there's no way to build a system-wide gesture layer here the way
+Android's AccessibilityService or the macOS/Windows apps do. This holds
+even accounting for Apple's 2026 accessibility API additions (an
+Assistive Access API, approved-partner Vision Pro camera access) — those
+are narrow, Apple-vetted programs, not a general touch-capture API any
+app can use. What's achievable within Apple's sandbox:
+  - A **Safari Web Extension** (`extensions/safari/`) whose content
     script sees real `touchmove` events on web pages open in Safari —
     genuinely working, but only for Safari web content. It does **not**
-    reach the native Facebook app, or any other native app.
+    reach the native Facebook app, or any other native app. Safari is
+    also the *only* browser this can install into on iOS: Firefox for
+    iOS and Brave for iOS currently ship zero third-party extension
+    support (verified, not just undocumented) — see
+    `extensions/README.md` for the full per-browser matrix, which also
+    covers the desktop Chromium/Firefox builds of the same extension.
   - A Custom Keyboard Extension was considered and dropped: it only
     receives touches inside its own keyboard view, so it can't see a
     scroll gesture happening anywhere else on screen — it was never
@@ -114,5 +123,6 @@ achievable within Apple's sandbox:
 Not yet packaged. Target: Android via APK/Play Store listing, Windows
 via a signed installer or winget, macOS via a signed/notarized direct
 download or Homebrew cask (not the App Store — see the macOS section
-above), iOS via the Safari Extensions install flow scoped to web content
-as described above.
+above), Safari/Chromium/Firefox extensions via their respective stores
+(scoped to touchscreen devices and, on iOS, Safari only — see
+`extensions/README.md`).

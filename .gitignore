@@ -7,17 +7,20 @@ android/.idea/
 android/*.iml
 android/captures/
 
-# iOS / Swift
-ios/.build/
-ios/.swiftpm/
-ios/*.xcodeproj
-ios/DerivedData/
-ios/xcuserdata/
+# macOS / Swift
+macos/.build/
+macos/.swiftpm/
+macos/*.xcodeproj
+macos/DerivedData/
+macos/xcuserdata/
 
 # Windows / .NET
 windows/**/bin/
 windows/**/obj/
 windows/.vs/
+
+# Browser extensions
+extensions/dist/
 
 # OS
 .DS_Store

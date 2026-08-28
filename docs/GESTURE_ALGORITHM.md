@@ -113,8 +113,8 @@ touchpad size and thumb reach vary a lot across devices.
   tests at [`macos/Tests/ThumbScrollCoreTests/CircularGestureDetectorTests.swift`](../macos/Tests/ThumbScrollCoreTests/CircularGestureDetectorTests.swift).
 - Windows (C#): [`windows/ThumbScroll.Core/CircularGestureDetector.cs`](../windows/ThumbScroll.Core/CircularGestureDetector.cs),
   tests at [`windows/ThumbScroll.Core.Tests/CircularGestureDetectorTests.cs`](../windows/ThumbScroll.Core.Tests/CircularGestureDetectorTests.cs).
-- Safari Web Extension (JS): [`safari-extension/content.js`](../safari-extension/content.js),
-  tests at [`safari-extension/test/gestureDetector.test.js`](../safari-extension/test/gestureDetector.test.js).
+- Browser extension (JS, shared across Safari/Chromium/Firefox): [`extensions/shared/content.js`](../extensions/shared/content.js),
+  tests at [`extensions/test/gestureDetector.test.js`](../extensions/test/gestureDetector.test.js).
 
 All four follow the pseudocode above so behavior stays consistent across
 platforms; only the input source and the scroll-dispatch side differ.

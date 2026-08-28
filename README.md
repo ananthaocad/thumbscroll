@@ -33,18 +33,19 @@ for the full writeup and pseudocode.
 | [`android/`](android) | Android AccessibilityService implementation — genuinely system-wide, including inside other apps |
 | [`macos/`](macos) | macOS menu-bar app: index-finger trackpad tracking + scroll injection |
 | [`windows/`](windows) | Windows precision-touchpad tray app |
-| [`safari-extension/`](safari-extension) | Safari Web Extension — thumb gesture on web pages in Safari only |
+| [`extensions/`](extensions) | Browser extension (shared JS core) for Safari, Chrome/Brave, and Firefox |
 
 Each platform implements the same core detector (`CircularGestureDetector`)
 in its native language, so the gesture behaves identically everywhere —
 verified by running the same clockwise / counter-clockwise / idle-reset
-test scenarios against all four ports.
+test scenarios against all five ports (Kotlin, Swift, C#, and JS, the
+last shared across all three browser extensions).
 
 ## Status
 
 Early scaffold. The gesture-detection core is implemented and tested
-(and cross-checked for agreement) across all four platforms. Platform
-wiring varies by how much each OS actually allows — see each folder's
+(and cross-checked for agreement) across all platforms. Platform wiring
+varies by how much each OS/browser actually allows — see each folder's
 README for what's real vs. TODO. Not yet packaged for distribution.
 
 ## Install model — and what each platform can actually reach
@@ -52,13 +53,17 @@ README for what's real vs. TODO. Not yet packaged for distribution.
 | Platform | Reaches | Doesn't reach |
 |---|---|---|
 | Android | Any app, including e.g. the Facebook app, via an enabled Accessibility Service | — |
-| macOS | Any app, via a menu-bar app with Accessibility + Input Monitoring permission | Mac App Store distribution (needs a private framework for trackpad input) |
+| macOS (native app) | Any app, via a menu-bar app with Accessibility + Input Monitoring permission | Mac App Store distribution (needs a private framework for trackpad input) |
 | Windows | Any app, via a tray app reading Precision Touchpad input | Non-PTP touchpads |
-| iOS | Web pages open in Safari, via a Safari Web Extension | Native apps (e.g. the Facebook app) — not possible without a jailbreak |
+| Safari extension | Web pages, on iOS/iPadOS and macOS Safari | Native apps; on macOS, doesn't fire at all — trackpads don't emit touch events to any browser |
+| Chrome/Brave, Firefox extension | Web pages, on any touchscreen desktop/tablet | iOS — neither browser supports extensions there at all; native apps |
 
-The iOS gap is a real, hard OS limitation, not a TODO: nothing short of
-a jailbreak lets an App Store–distributable app see or inject gestures
-inside another app's native UI on iOS.
+Two things are hard OS/browser limits, not TODOs: nothing short of a
+jailbreak lets an app see or inject gestures inside another app's native
+UI on iOS, and no browser on any OS exposes raw trackpad finger position
+to a content script — that's why the MacBook trackpad case is a native
+app (`macos/`), not an extension. See [`extensions/README.md`](extensions/README.md)
+for the full verified per-browser matrix.
 
 ## License
 
